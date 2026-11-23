@@ -1,6 +1,6 @@
 # 大数据系统基础 实验报告与学习笔记
 
-《大数据系统基础》课程 8 个实验的实验报告（docx）与配套学习笔记（Markdown），覆盖 Hadoop、MapReduce、HBase、Hive、Spark 等主流大数据组件的安装部署、Shell 操作与编程实践。
+《大数据系统基础》课程 10 个实验的实验报告（docx）与配套学习笔记（Markdown），覆盖 Hadoop、MapReduce、HBase、Hive、Spark 等主流大数据组件的安装部署、Shell 操作与编程实践。
 
 ## 环境版本
 
@@ -17,8 +17,8 @@
 
 ```
 bigdata-course-labs/
-├── 实验报告/        # 8 份实验报告原文（docx）
-├── 学习笔记/        # 8 份配套学习笔记（Markdown）
+├── 实验报告/        # 10 份实验报告原文（docx）
+├── 学习笔记/        # 10 份配套学习笔记（Markdown）
 ├── README.md
 └── .gitignore
 ```
@@ -38,6 +38,8 @@ bigdata-course-labs/
 | 实验06 | Hive 安装部署与 WordCount | Hive / HQL | [实验报告](实验报告/实验06_Hive安装部署与WordCount.docx) | [学习笔记](学习笔记/实验06_Hive安装部署与WordCount_学习笔记.md) |
 | 实验07 | Hive JDBC 操作 | Hive / JDBC / Java | [实验报告](实验报告/实验07_HiveJDBC操作.docx) | [学习笔记](学习笔记/实验07_HiveJDBC操作_学习笔记.md) |
 | 实验08 | Spark 安装与 WordCount | Spark / Scala / WordCount | [实验报告](实验报告/实验08_Spark安装与WordCount.docx) | [学习笔记](学习笔记/实验08_Spark安装与WordCount_学习笔记.md) |
+| 实验09 | Spark SQL 数据装载、处理与保存 | Spark SQL / DataFrame / SQL | [实验报告](实验报告/实验09_SparkSQL数据装载处理与保存.docx) | [学习笔记](学习笔记/实验09_SparkSQL数据装载处理与保存_学习笔记.md) |
+| 实验10 | Spark Standalone 集群与 WordCount 提交 | Spark Standalone / spark-submit / HDFS | [实验报告](实验报告/实验10_SparkStandalone集群与WordCount提交.docx) | [学习笔记](学习笔记/实验10_SparkStandalone集群与WordCount提交_学习笔记.md) |
 
 ## 怎么用这份笔记
 
