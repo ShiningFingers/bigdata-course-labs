@@ -1,0 +1,46 @@
+Connecting to jdbc:hive2://localhost:10000
+Connected to: Apache Hive (version 4.0.1)
+Driver: Hive JDBC (version 2.3.9)
+Transaction isolation: TRANSACTION_REPEATABLE_READ
+INFO  : Compiling command(queryId=suzuha_20261128123651_cf315b1e-d804-4184-bd49-fa671fe750dd): SELECT COUNT(*) FROM kyc_wide
+INFO  : Semantic Analysis Completed (retrial = false)
+INFO  : Created Hive schema: Schema(fieldSchemas:[FieldSchema(name:_c0, type:bigint, comment:null)], properties:null)
+INFO  : Completed compiling command(queryId=suzuha_20261128123651_cf315b1e-d804-4184-bd49-fa671fe750dd); Time taken: 0.389 seconds
+INFO  : Concurrency mode is disabled, not creating a lock manager
+INFO  : Executing command(queryId=suzuha_20261128123651_cf315b1e-d804-4184-bd49-fa671fe750dd): SELECT COUNT(*) FROM kyc_wide
+WARN  : Hive-on-MR is deprecated in Hive 2 and may not be available in the future versions. Consider using a different execution engine (i.e. tez) or using Hive 1.X releases.
+INFO  : Query ID = suzuha_20261128123651_cf315b1e-d804-4184-bd49-fa671fe750dd
+INFO  : Total jobs = 1
+INFO  : Launching Job 1 out of 1
+INFO  : Starting task [Stage-1:MAPRED] in serial mode
+INFO  : Number of reduce tasks determined at compile time: 1
+INFO  : In order to change the average load for a reducer (in bytes):
+INFO  :   set hive.exec.reducers.bytes.per.reducer=<number>
+INFO  : In order to limit the maximum number of reducers:
+INFO  :   set hive.exec.reducers.max=<number>
+INFO  : In order to set a constant number of reducers:
+INFO  :   set mapreduce.job.reduces=<number>
+INFO  : number of splits:1
+INFO  : Submitting tokens for job: job_1795693067522_0013
+INFO  : Executing with tokens: []
+INFO  : The url to track the job: http://192.168.88.129:8088/proxy/application_1795693067522_0013/
+INFO  : Starting Job = job_1795693067522_0013, Tracking URL = http://192.168.88.129:8088/proxy/application_1795693067522_0013/
+INFO  : Kill Command = /usr/local/hadoop-3.4.2/bin/mapred job  -kill job_1795693067522_0013
+INFO  : Hadoop job information for Stage-1: number of mappers: 1; number of reducers: 1
+INFO  : 2026-11-28 12:37:01,220 Stage-1 map = 0%,  reduce = 0%
+INFO  : 2026-11-28 12:37:06,405 Stage-1 map = 100%,  reduce = 0%, Cumulative CPU 1.59 sec
+INFO  : 2026-11-28 12:37:12,609 Stage-1 map = 100%,  reduce = 100%, Cumulative CPU 2.74 sec
+INFO  : MapReduce Total cumulative CPU time: 2 seconds 740 msec
+INFO  : Ended Job = job_1795693067522_0013
+INFO  : MapReduce Jobs Launched: 
+INFO  : Stage-Stage-1: Map: 1  Reduce: 1   Cumulative CPU: 2.74 sec   HDFS Read: 6945402 HDFS Write: 105 HDFS EC Read: 0 SUCCESS
+INFO  : Total MapReduce CPU Time Spent: 2 seconds 740 msec
+INFO  : Completed executing command(queryId=suzuha_20261128123651_cf315b1e-d804-4184-bd49-fa671fe750dd); Time taken: 22.652 seconds
++--------+
+|  _c0   |
++--------+
+| 30000  |
++--------+
+1 row selected (23.168 seconds)
+Beeline version 2.3.9 by Apache Hive
+Closing: 0: jdbc:hive2://localhost:10000

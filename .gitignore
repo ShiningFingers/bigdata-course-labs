@@ -10,3 +10,12 @@ Desktop.ini
 # temp
 *.tmp
 *.log
+
+# 期末综合实验：数据文件、压缩包与构建产物不入库
+*.crc
+data/*.csv
+*.zip
+target/
+
+# 但保留期末综合实验的运行日志留档
+!期末综合实验/logs/*.log

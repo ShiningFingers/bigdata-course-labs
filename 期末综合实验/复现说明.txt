@@ -1,0 +1,223 @@
+KYC 大数据综合实验 复现说明
+========================================
+
+一、压缩包内容与放置位置
+----------------------------------------
+data\doc_reports.csv                 原始证件文档核验记录（176404 行）
+data\facial_similarity_reports.csv   原始人脸核验记录（176404 行）
+data\kyc_sample.csv                  预处理后的实验样本（30000 行，26 列，无表头）
+data\kyc_columns.txt                 26 列字段名清单
+spark\pom.xml                        Spark Maven 工程配置
+spark\src\main\java\...              Java 源码（主类 com.lhy.kyc.KycAnalysis）
+spark\.gitignore                     源码目录忽略规则
+kyc-spark-demo-1.0-SNAPSHOT.jar      已打包的 Spark 作业 jar
+复现说明.txt                         本文件
+
+说明：本说明按报告附录 B 的顺序整理，共 7 个主步骤：
+HDFS 上传 → Hive 外部表 → Spark 提交 → 输出检查 → Kafka 灌入与消费 →
+server.py 启动 → 浏览器访问。
+
+二、前置条件
+----------------------------------------
+1. 虚拟机已安装并启动 Hadoop 3.4.2、Hive 4.0.1、Spark 3.5.9、Kafka 2.11-2.0.0。
+2. 当前用户为 suzuha，家目录为 /home/suzuha。
+3. Hive 元数据库 MySQL 已启动；mysql-connector-j-8.0.33.jar 已放在
+   $SPARK_HOME/jars 目录。
+4. hive-site.xml 位于 /usr/local/hive-4.0.1/conf/hive-site.xml，
+   Spark 通过它连接 Hive metastore。
+5. 将本压缩包解压到虚拟机家目录，例如 ~/kyc_project。
+   以下命令默认在 ~/kyc_project 下执行；如果路径不同，按实际路径调整。
+6. kyc_dashboard 需放在 ~/kyc_dashboard；若解压后在 ~/kyc_project/kyc_dashboard，
+   先执行：cp -r ~/kyc_project/kyc_dashboard ~/
+   Spark 生成的结果目录保持在 ~/kyc_out；压缩包内的 kyc_out 仅作结果留档。
+7. 如需从源码重新打包：
+   cd ~/kyc_project/spark && mvn clean package
+   产物为 target/kyc-spark-demo-1.0-SNAPSHOT.jar。
+
+三、步骤 1：上传数据到 HDFS
+----------------------------------------
+# 启动 HDFS 与 YARN
+start-dfs.sh
+start-yarn.sh
+
+# 建立数据目录并上传完整样本
+hadoop fs -mkdir -p /kyc/data
+hadoop fs -put -f ~/kyc_project/data/kyc_sample.csv /kyc/data/
+
+# 校验：目录下应只有 1 个数据文件，行数为 30000
+hadoop fs -ls -h /kyc/data
+hadoop fs -cat /kyc/data/kyc_sample.csv | wc -l
+
+预期结果：
+- ls 显示 /kyc/data/kyc_sample.csv，大小约 6.6 M；
+- wc -l 输出 30000。
+
+注意：不要把 kyc_columns.txt 上传到 /kyc/data。Hive 外部表按 LOCATION
+读取整个目录，目录里多一个非数据文件会被当成一条记录。
+
+四、步骤 2：建立 Hive 外部表并校验
+----------------------------------------
+# 启动 Hive 元数据服务与 HiveServer2
+nohup hive --service metastore > /tmp/metastore.log 2>&1 &
+nohup hiveserver2 > /tmp/hiveserver2.log 2>&1 &
+sleep 20
+
+# 进入 beeline
+/usr/local/hive-4.0.1/bin/beeline -u jdbc:hive2://localhost:10000 -n suzuha
+
+在 beeline 中执行：
+
+CREATE EXTERNAL TABLE kyc_wide (
+  user_id string, doc_result string, doc_visual_auth string,
+  image_integrity_result string, face_detection_result string,
+  image_quality_result string, doc_created_at string,
+  supported_document_result string, conclusive_document_quality_result string,
+  colour_picture_result string, data_validation_result string,
+  data_consistency_result string, data_comparison_result string,
+  attempt_id string, police_record_result string,
+  compromised_document_result string, doc_sub_result string,
+  face_result string, face_comparison_result string, face_created_at string,
+  facial_image_integrity_result string, face_visual_auth string,
+  gender string, nationality string, document_type string, event_date string
+)
+ROW FORMAT DELIMITED
+FIELDS TERMINATED BY ','
+STORED AS TEXTFILE
+LOCATION '/kyc/data';
+
+SELECT COUNT(*) FROM kyc_wide;
+SELECT user_id, doc_result, data_consistency_result, face_result, event_date
+FROM kyc_wide LIMIT 2;
+
+预期结果：
+- COUNT(*) 返回 30000；
+- LIMIT 2 返回 2 行，event_date 为日期，doc_result / face_result 为核验结果值，
+  26 列字段顺序无串位。
+- COUNT(*) 查询日志中可见 Map: 1、Reduce: 1、SUCCESS。
+
+五、步骤 3：提交 Spark 批处理作业
+----------------------------------------
+# 回到 jar 所在目录
+cd ~/kyc_project
+
+# 提交（jar 与依赖已就绪，不需要 --jars）
+spark-submit --class com.lhy.kyc.KycAnalysis kyc-spark-demo-1.0-SNAPSHOT.jar
+
+# 若当前环境未在 spark-defaults.conf 配置 spark.master，命令可能提示
+# master 未设置；此时临时加 --master local[*] 再执行：
+# spark-submit --master local[*] --class com.lhy.kyc.KycAnalysis kyc-spark-demo-1.0-SNAPSHOT.jar
+
+预期结果：
+- 日志显示 HiveConf 找到 /usr/local/hive-4.0.1/conf/hive-site.xml；
+- Spark 版本 3.5.9，Java 11.0.2；
+- 程序依次 show 出 doc_result、face_result、daily、doc_type 四组结果；
+- 四组校验输出：
+  >>> doc_result 行数=2 cnt合计=30000
+  >>> face_result 行数=2 cnt合计=30000
+  >>> daily 行数=160 cnt合计=30000
+  >>> doc_type 行数=8 cnt合计=30000
+- 结果写入 ~/kyc_out/ 下四个目录，每个目录一个 part-*.json 文件。
+
+说明：程序输出路径为 file:///home/suzuha/kyc_out，是虚拟机本地文件系统，
+不是 HDFS。不要用 hdfs dfs -get 取结果。
+
+六、步骤 4：检查 Spark 输出文件
+----------------------------------------
+ls -d ~/kyc_out/*/
+for f in ~/kyc_out/*/part-*.json; do echo "== $f"; head -2 "$f"; done
+for d in daily doc_type doc_result face_result; do
+  printf "%s: " "$d"
+  wc -l < ~/kyc_out/$d/part-*.json
+done
+
+预期结果：
+- 四个目录：daily、doc_type、doc_result、face_result；
+- 行数分别为 160、8、2、2；
+- daily 前两行类似 {"event_date":"2017-05-23","cnt":18}、
+  {"event_date":"2017-05-24","cnt":32}；
+- doc_result 为 consider 7434、clear 22566；
+- face_result 为 consider 1876、clear 28124；
+- doc_type 为 8 类，身份证 9566、驾驶证 8448、护照 7088 等。
+
+七、步骤 5：灌入 Kafka 并消费验证
+----------------------------------------
+# 启动 Zookeeper 与 Kafka
+cd ~/kafka_2.11-2.0.0
+nohup bin/zookeeper-server-start.sh config/zookeeper.properties > ~/zk.log 2>&1 &
+sleep 5
+nohup bin/kafka-server-start.sh config/server.properties > ~/kafka.log 2>&1 &
+sleep 10
+
+# 确认主题列表（此时可能只有 __consumer_offsets 和历史 kyc_result）
+bin/kafka-topics.sh --list --zookeeper localhost:2181
+
+# 建主题并灌入数据：只执行一次，不要重复执行
+cd ~/kyc_dashboard
+./feed_topics.sh
+
+# 再次确认主题
+cd ~/kafka_2.11-2.0.0
+bin/kafka-topics.sh --list --zookeeper localhost:2181
+
+# 消费四个正式主题并统计消息条数
+for t in kyc_daily kyc_doc_type kyc_doc_result kyc_face_result; do
+  printf "%s: " "$t"
+  ~/kafka_2.11-2.0.0/bin/kafka-console-consumer.sh \
+  --bootstrap-server localhost:9092 --topic "$t" \
+  --from-beginning --timeout-ms 3000 2>/dev/null | grep -c '^{'
+done
+
+预期结果：
+- feed_topics.sh 输出 Created topic 四行、按目录灌入 160 / 8 / 2 / 2、
+  末尾「完成」；
+- 主题列表包含 kyc_daily、kyc_doc_type、kyc_doc_result、kyc_face_result，
+  以及历史 kyc_result；
+- 消费统计输出：
+  kyc_daily: 160
+  kyc_doc_type: 8
+  kyc_doc_result: 2
+  kyc_face_result: 2
+
+注意：feed_topics.sh 只执行一次。重复执行会使 kyc_daily 从 160 变 320，
+导致大屏数据错误。若确需重跑，先删除四个主题再重建，并重新核对条数。
+
+八、步骤 6：启动大屏后端 server.py
+----------------------------------------
+cd ~/kyc_dashboard
+python3 server.py
+
+预期结果：
+- 首次取数 {'daily': 160, 'doc_type': 8, 'doc_result': 2, 'face_result': 2}
+- 大屏地址: http://localhost:8000
+- 该终端窗口必须保持打开，不能关闭。
+
+九、步骤 7：浏览器访问与接口校验
+----------------------------------------
+# 新开终端，校验接口返回的四组长度
+python3 -c "import urllib.request as u,json; d=json.load(u.urlopen('http://localhost:8000/api/data'))['data']; print({k:len(v) for k,v in d.items()})"
+
+预期结果：
+{'daily': 160, 'doc_type': 8, 'doc_result': 2, 'face_result': 2}
+
+浏览器访问 http://localhost:8000，应看到同一网页内三张图：
+1. 每日业务量趋势折线图（2017-05-23 至 2017-10-31，共 160 天）；
+2. 证件类型分布饼图（8 类，合计 30000）；
+3. 文档审核与人脸核验分组柱状图（7434/22566、1876/28124）。
+
+十、常见问题
+----------------------------------------
+1. NameNode is in safe mode：
+   执行 hdfs dfsadmin -safemode get 确认状态；必要时执行
+   hdfs dfsadmin -safemode leave 后重试。
+2. Spark 报 com.mysql.cj.jdbc.Driver 找不到：
+   确认 mysql-connector-j-8.0.33.jar 已复制到 $SPARK_HOME/jars，
+   再重新提交；不需要在 spark-submit 命令里加 --jars。
+3. kafka-console-producer.sh 不识别 --bootstrap-server：
+   Kafka 2.0.0 的 console producer 使用 --broker-list localhost:9092；
+   console consumer 使用 --bootstrap-server localhost:9092。
+4. consumer 输出末尾 TimeoutException：
+   未带 --max-messages 时，消费完已有消息会等待新消息直至超时；
+   用上面的 --timeout-ms 3000 循环统计即可。
+5. server.py 启动后 20~30 秒无输出：
+   程序顺序订阅 4 个主题，每个主题都要启动一次 JVM，等待即可；
+   随后会打印「首次取数」与「大屏地址」。

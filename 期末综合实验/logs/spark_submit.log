@@ -1,0 +1,241 @@
+26/11/28 12:40:14 INFO HiveConf: Found configuration file file:/usr/local/hive-4.0.1/conf/hive-site.xml
+26/11/28 12:40:14 INFO SparkContext: Running Spark version 3.5.9
+26/11/28 12:40:14 INFO SparkContext: OS info Linux, 7.0.0-30-generic, amd64
+26/11/28 12:40:14 INFO SparkContext: Java version 11.0.2
+26/11/28 12:40:14 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/11/28 12:40:15 INFO ResourceUtils: ==============================================================
+26/11/28 12:40:15 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/11/28 12:40:15 INFO ResourceUtils: ==============================================================
+26/11/28 12:40:15 INFO SparkContext: Submitted application: KYC Analysis
+26/11/28 12:40:15 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/11/28 12:40:15 INFO ResourceProfile: Limiting resource is cpu
+26/11/28 12:40:15 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/11/28 12:40:15 INFO SecurityManager: Changing view acls to: suzuha
+26/11/28 12:40:15 INFO SecurityManager: Changing modify acls to: suzuha
+26/11/28 12:40:15 INFO SecurityManager: Changing view acls groups to: 
+26/11/28 12:40:15 INFO SecurityManager: Changing modify acls groups to: 
+26/11/28 12:40:15 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: suzuha; groups with view permissions: EMPTY; users with modify permissions: suzuha; groups with modify permissions: EMPTY
+26/11/28 12:40:15 INFO Utils: Successfully started service 'sparkDriver' on port 46359.
+26/11/28 12:40:15 INFO SparkEnv: Registering MapOutputTracker
+26/11/28 12:40:15 INFO SparkEnv: Registering BlockManagerMaster
+26/11/28 12:40:15 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/11/28 12:40:15 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/11/28 12:40:15 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/11/28 12:40:15 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-a86a6ade-00f1-495c-8650-86e5bcc03c71
+26/11/28 12:40:15 INFO MemoryStore: MemoryStore started with capacity 434.4 MiB
+26/11/28 12:40:15 INFO SparkEnv: Registering OutputCommitCoordinator
+26/11/28 12:40:15 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/11/28 12:40:15 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/11/28 12:40:15 INFO SparkContext: Added JAR file:/home/suzuha/kyc-spark-demo-1.0-SNAPSHOT.jar at spark://192.168.88.129:46359/jars/kyc-spark-demo-1.0-SNAPSHOT.jar with timestamp 1795840814870
+26/11/28 12:40:15 INFO Executor: Starting executor ID driver on host 192.168.88.129
+26/11/28 12:40:15 INFO Executor: OS info Linux, 7.0.0-30-generic, amd64
+26/11/28 12:40:15 INFO Executor: Java version 11.0.2
+26/11/28 12:40:15 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+26/11/28 12:40:15 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@58eac00e for default.
+26/11/28 12:40:15 INFO Executor: Fetching spark://192.168.88.129:46359/jars/kyc-spark-demo-1.0-SNAPSHOT.jar with timestamp 1795840814870
+26/11/28 12:40:15 INFO TransportClientFactory: Successfully created connection to /192.168.88.129:46359 after 32 ms (0 ms spent in bootstraps)
+26/11/28 12:40:15 INFO Utils: Fetching spark://192.168.88.129:46359/jars/kyc-spark-demo-1.0-SNAPSHOT.jar to /tmp/spark-6de38dcc-4c35-4a76-93a6-37ea78a83d81/userFiles-a55523f3-a46d-4652-829d-48629dd321ea/fetchFileTemp2747192987095142418.tmp
+26/11/28 12:40:15 INFO Executor: Adding file:/tmp/spark-6de38dcc-4c35-4a76-93a6-37ea78a83d81/userFiles-a55523f3-a46d-4652-829d-48629dd321ea/kyc-spark-demo-1.0-SNAPSHOT.jar to class loader default
+26/11/28 12:40:15 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 41061.
+26/11/28 12:40:15 INFO NettyBlockTransferService: Server created on 192.168.88.129:41061
+26/11/28 12:40:15 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/11/28 12:40:15 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 192.168.88.129, 41061, None)
+26/11/28 12:40:15 INFO BlockManagerMasterEndpoint: Registering block manager 192.168.88.129:41061 with 434.4 MiB RAM, BlockManagerId(driver, 192.168.88.129, 41061, None)
+26/11/28 12:40:15 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 192.168.88.129, 41061, None)
+26/11/28 12:40:15 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 192.168.88.129, 41061, None)
++--------+-----+
+|result  |cnt  |
++--------+-----+
+|consider|7434 |
+|clear   |22566|
++--------+-----+
+
++--------+-----+
+|result  |cnt  |
++--------+-----+
+|consider|1876 |
+|clear   |28124|
++--------+-----+
+
++----------+---+
+|event_date|cnt|
++----------+---+
+|2017-05-23| 18|
+|2017-05-24| 32|
+|2017-05-25| 29|
+|2017-05-26| 36|
+|2017-05-27| 29|
+|2017-05-28| 25|
+|2017-05-29| 41|
+|2017-05-30| 42|
+|2017-05-31| 44|
+|2017-06-01| 38|
+|2017-06-02| 30|
+|2017-06-03| 31|
+|2017-06-04| 22|
+|2017-06-05| 30|
+|2017-06-06| 32|
+|2017-06-07| 36|
+|2017-06-08| 39|
+|2017-06-09| 30|
+|2017-06-10| 24|
+|2017-06-11| 22|
+|2017-06-12| 20|
+|2017-06-13| 22|
+|2017-06-14| 31|
+|2017-06-15| 36|
+|2017-06-16| 24|
+|2017-06-17| 25|
+|2017-06-18| 23|
+|2017-06-19| 32|
+|2017-06-20| 31|
+|2017-06-21| 70|
+|2017-06-22| 76|
+|2017-06-23| 72|
+|2017-06-24| 84|
+|2017-06-25| 59|
+|2017-06-26| 99|
+|2017-06-27| 54|
+|2017-06-28| 61|
+|2017-06-29|132|
+|2017-06-30|123|
+|2017-07-01| 97|
+|2017-07-02| 76|
+|2017-07-03|137|
+|2017-07-04|175|
+|2017-07-05|168|
+|2017-07-06|155|
+|2017-07-07|138|
+|2017-07-08|114|
+|2017-07-09|111|
+|2017-07-10|145|
+|2017-07-11|164|
+|2017-07-12|219|
+|2017-07-13|240|
+|2017-07-14|222|
+|2017-07-15|171|
+|2017-07-16|171|
+|2017-07-17|240|
+|2017-07-18|278|
+|2017-07-19|214|
+|2017-07-20|227|
+|2017-07-21|211|
+|2017-07-22|162|
+|2017-07-23|190|
+|2017-07-24|259|
+|2017-07-25|244|
+|2017-07-26|239|
+|2017-07-27|250|
+|2017-07-28|236|
+|2017-07-29|190|
+|2017-07-30|147|
+|2017-07-31|191|
+|2017-08-01|264|
+|2017-08-02|240|
+|2017-08-03|263|
+|2017-08-04|221|
+|2017-08-05|151|
+|2017-08-06|152|
+|2017-08-07|173|
+|2017-08-08|131|
+|2017-08-09|262|
+|2017-08-10|244|
+|2017-08-11|201|
+|2017-08-12|165|
+|2017-08-13|180|
+|2017-08-14|196|
+|2017-08-15|214|
+|2017-08-16|221|
+|2017-08-17|216|
+|2017-08-18|197|
+|2017-08-19|161|
+|2017-08-20|162|
+|2017-08-21|201|
+|2017-08-22|228|
+|2017-08-23|225|
+|2017-08-24|212|
+|2017-08-25|202|
+|2017-08-26|162|
+|2017-08-27|151|
+|2017-08-28|186|
+|2017-08-29|195|
+|2017-08-30|242|
+|2017-08-31|247|
+|2017-09-01|212|
+|2017-09-02|181|
+|2017-09-03|192|
+|2017-09-04|227|
+|2017-09-05|188|
+|2017-09-06|186|
+|2017-09-07|153|
+|2017-09-08|203|
+|2017-09-09|100|
+|2017-09-10|168|
+|2017-09-11|217|
+|2017-09-12|228|
+|2017-09-13|220|
+|2017-09-14|220|
+|2017-09-15|224|
+|2017-09-16|179|
+|2017-09-17|192|
+|2017-09-18|230|
+|2017-09-19|270|
+|2017-09-20|264|
+|2017-09-21|244|
+|2017-09-22|240|
+|2017-09-23|215|
+|2017-09-24|208|
+|2017-09-25|246|
+|2017-09-26|251|
+|2017-09-27|162|
+|2017-09-28|220|
+|2017-09-29|258|
+|2017-09-30|295|
+|2017-10-01|282|
+|2017-10-02|359|
+|2017-10-03|379|
+|2017-10-04|510|
+|2017-10-05|404|
+|2017-10-06|353|
+|2017-10-07|325|
+|2017-10-08|332|
+|2017-10-09|310|
+|2017-10-10|424|
+|2017-10-11|464|
+|2017-10-12|519|
+|2017-10-13|437|
+|2017-10-14|338|
+|2017-10-15|344|
+|2017-10-16|384|
+|2017-10-17|380|
+|2017-10-18|445|
+|2017-10-21|  1|
+|2017-10-22| 54|
+|2017-10-23|316|
+|2017-10-24|406|
+|2017-10-25|351|
+|2017-10-26|360|
+|2017-10-27|340|
+|2017-10-28|254|
+|2017-10-29|237|
+|2017-10-30|227|
+|2017-10-31|322|
++----------+---+
+
++----------------------+----+
+|doc_type              |cnt |
++----------------------+----+
+|national_identity_card|9566|
+|driving_licence       |8448|
+|passport              |7088|
+|未填写                |4405|
+|residence_permit      |487 |
+|voter_id              |3   |
+|work_permit           |2   |
+|tax_id                |1   |
++----------------------+----+
+
+>>> doc_result 行数=2 cnt合计=30000
+>>> face_result 行数=2 cnt合计=30000
+>>> daily 行数=160 cnt合计=30000
+>>> doc_type 行数=8 cnt合计=30000
