@@ -42,7 +42,7 @@ bigdata-course-labs/
 | 实验08 | Spark 安装与 WordCount | Spark / Scala / WordCount | [实验报告](实验报告/实验08_Spark安装与WordCount.docx) | [学习笔记](学习笔记/实验08_Spark安装与WordCount_学习笔记.md) | — |
 | 实验09 | Spark SQL 数据装载、处理与保存 | Spark SQL / DataFrame / SQL | [实验报告](实验报告/实验09_SparkSQL数据装载处理与保存.docx) | [学习笔记](学习笔记/实验09_SparkSQL数据装载处理与保存_学习笔记.md) | — |
 | 实验10 | Spark Standalone 集群与 WordCount 提交 | Spark Standalone / spark-submit / HDFS | [实验报告](实验报告/实验10_SparkStandalone集群与WordCount提交.docx) | [学习笔记](学习笔记/实验10_SparkStandalone集群与WordCount提交_学习笔记.md) | — |
-| 期末 | KYC 尽调大数据分析 | Hive / Spark SQL / Spark Core / Java | [期末综合实验报告](实验报告/期末综合实验_KYC尽调大数据分析_20242093刘浩宇.docx) | — | [项目说明与复现](期末综合实验/README.md) |
+| 期末 | KYC 尽调大数据分析 | Hive / Spark SQL / Spark Core / Java | [期末综合实验报告](实验报告/期末综合实验_KYC尽调大数据分析_20242093刘浩宇.docx) | [学习笔记](学习笔记/期末综合实验_KYC尽调大数据分析_学习笔记.md) | [项目说明与复现](期末综合实验/README.md) |
 
 ## 怎么用这份笔记
 
